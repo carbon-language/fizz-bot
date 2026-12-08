@@ -362,9 +362,13 @@ async fn report_alerts_for_user(
     let review_prs: Vec<_> = prs
         .iter()
         .filter(|pr| {
-            pr.reviewers
+            let is_reviewer = pr
+                .reviewers
                 .iter()
-                .any(|r| r.discord_users.contains(&discord_user_id))
+                .any(|r| r.discord_users.contains(&discord_user_id));
+            let not_draft = !pr.github_pr.draft.unwrap_or(false);
+
+            is_reviewer && not_draft
         })
         .collect();
     let leads_issues: Vec<_> = issues
