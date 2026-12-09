@@ -366,7 +366,7 @@ async fn report_alerts_for_user(
                 .reviewers
                 .iter()
                 .any(|r| r.discord_users.contains(&discord_user_id));
-            let not_draft = !pr.github_pr.draft.unwrap_or(false);
+            let not_draft = !pr.is_draft;
 
             is_reviewer && not_draft
         })
@@ -391,7 +391,7 @@ async fn report_alerts_for_user(
                 .requested_teams
                 .as_ref()
                 .map_or(true, |t| t.is_empty());
-            let not_draft = !pr.github_pr.draft.unwrap_or(false);
+            let not_draft = !pr.is_draft;
 
             ping_prs_to_update && is_author && no_reviewers && no_teams && not_draft
         })
