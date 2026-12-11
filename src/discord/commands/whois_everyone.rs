@@ -9,7 +9,8 @@ use crate::model;
 #[poise::command(
     slash_command,
     guild_only,
-    default_member_permissions = "ADMINISTRATOR"
+    default_member_permissions = "ADMINISTRATOR",
+    required_permissions = "ADMINISTRATOR"
 )]
 pub async fn whois_everyone(ctx: DiscordContext<'_>) -> Result<(), DiscordError> {
     let guild_id: model::DiscordGuildId = ctx.guild_id().unwrap().into();

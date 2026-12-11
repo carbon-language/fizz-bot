@@ -11,7 +11,8 @@ use crate::model;
 #[poise::command(
     slash_command,
     guild_only,
-    default_member_permissions = "ADMINISTRATOR"
+    default_member_permissions = "ADMINISTRATOR",
+    required_permissions = "ADMINISTRATOR"
 )]
 pub async fn setup(
     ctx: DiscordContext<'_>,
