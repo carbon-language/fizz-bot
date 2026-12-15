@@ -36,6 +36,7 @@ pub struct Pr {
     pub url: String,
     pub author: Option<Author>,
     pub reviewers: Vec<Reviewer>,
+    pub is_draft: bool,
 }
 
 pub struct PrState {
@@ -101,6 +102,7 @@ pub fn filter_prs_for_guild<'a>(
 
         Pr {
             url: github_pr_url(cfg, pr.number),
+            is_draft: pr.draft.unwrap_or(false),
             github_pr: pr,
             author,
             reviewers,
